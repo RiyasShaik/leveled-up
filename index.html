@@ -8,40 +8,39 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#4a3aa7">
-<meta name="claude:search" content="A daily training check-in app with history graphs. Log weight, sleep, energy and lifts, follow a push, pull and legs split, and upload progress photos for a review that updates the plan. A phone-friendly fitness tracker and workout log.">
+<meta name="theme-color" content="#000000">
+<meta name="claude:search" content="A daily training check-in app with history graphs. Log weight, sleep and lifts, follow a push, pull and legs split, and upload progress photos for a review that updates the plan. A phone-friendly fitness tracker and workout log.">
 <style>
 /* layout: one phone-width column, four views, tab bar at the bottom */
-:root{--bg:#f3f4f8;--card:#fff;--ink:#171a2b;--mute:#5d6280;--line:#dfe1ec;--accent:#4a3aa7;--on-accent:#fff;--data:#2a78d6;--warn:#8a5300;--warn-bg:#fff3d6;
---display:"Barlow Condensed","Arial Narrow",sans-serif;--body:"Barlow",system-ui,sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10111c;--card:#1a1c2c;--ink:#eceefa;--mute:#9ca1c2;--line:#2d3047;--accent:#a99bf5;--on-accent:#15122b;--data:#3987e5;--warn:#ffd27a;--warn-bg:#3a2d10;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#10111c;--card:#1a1c2c;--ink:#eceefa;--mute:#9ca1c2;--line:#2d3047;--accent:#a99bf5;--on-accent:#15122b;--data:#3987e5;--warn:#ffd27a;--warn-bg:#3a2d10;color-scheme:dark}
+:root{--bg:#000;--card:#0c0c0c;--ink:#f5f5f5;--mute:#9a9a9a;--line:#262626;--accent:#fff;--on-accent:#000;--data:#fff;
+--display:"Barlow Condensed","Arial Narrow",sans-serif;--body:"Barlow",system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body)}
 main{max-width:560px;margin:0 auto;padding:16px 16px 96px;display:flex;flex-direction:column;gap:14px}
 h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
-h1{font-size:2.2rem;text-transform:uppercase;letter-spacing:.02em}
-h2{font-size:1.4rem}h3{font-size:1.15rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
-.banner{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:2.4rem;text-transform:uppercase;letter-spacing:.12em}
+h2{font-size:1.15rem;text-transform:uppercase;letter-spacing:.14em}h3{font-size:1.15rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.banner{background:var(--card);border:1px solid var(--ink);border-radius:6px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .mute{color:var(--mute);font-size:.9rem;margin:0}
 p{margin:0}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--mute);min-width:0}
-input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;min-width:0}
-button{font:600 1rem var(--body);border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:9px 10px;width:100%;min-width:0}
+button{font:600 1rem var(--body);border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;cursor:pointer}
 button.primary,button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid var(--data);outline-offset:2px}
 .seg{display:flex;gap:6px}.seg button{flex:1;padding:9px 4px}
-.xp{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.xp i{display:block;height:100%;background:var(--accent)}
+.xp{height:3px;background:var(--line);border-radius:4px;overflow:hidden}.xp i{display:block;height:100%;background:var(--accent)}
 .ex{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
 .tag{font-size:.8rem;border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:0 8px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:8px;gap:6px}
 nav button{flex:1;border-color:transparent}
 svg{display:block;width:100%;height:auto;touch-action:pan-y}
 svg text{fill:var(--mute);font:11px var(--body)}
+.sug{font-weight:600;border-left:2px solid var(--ink);padding-left:8px}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .day{aspect-ratio:1;border-radius:4px;border:1px solid var(--line);padding:0}
 .day.done{background:var(--data);border-color:var(--data)}.day.rest{background:var(--line)}.day.missed{border:2px dashed var(--mute)}
@@ -59,15 +58,16 @@ ul{margin:0;padding-left:18px}
 <script>
 "use strict";
 /* ---------- program ---------- */
-const E=(name,sets,lo,hi,cue)=>({name,sets,lo,hi,cue});
+/* E(name, sets, low reps, high reps, cue, starting kg (0 = bodyweight), increase step). DB weights are per hand. */
+const E=(name,sets,lo,hi,cue,start,step=2.5)=>({name,sets,lo,hi,cue,start,step});
 const PROGRAM={
-"Push A":[E("Barbell bench press",4,6,8,"3s down, 1s pause on chest"),E("Incline DB press",4,8,10,"30° bench, stretch at bottom"),E("Low-to-high cable fly",3,12,15,"Squeeze 2s at top"),E("Seated DB shoulder press",3,8,10,"Lower to ears"),E("DB lateral raise",4,15,20,"No swinging"),E("Overhead cable triceps extension",3,10,12,"3s stretch"),E("Triceps pushdown",3,12,15,"Elbows at sides"),E("Hanging leg raise",3,10,15,"Curl the pelvis"),E("Face pull",3,15,20,"Pull to forehead, hold 2s")],
-"Pull A":[E("Wide-grip lat pulldown",4,8,10,"Shoulder blades down first"),E("Pendlay row",4,6,8,"Dead stop each rep"),E("Wide-grip seated cable row",3,10,12,"Squeeze 2s"),E("Straight-arm pulldown",3,12,15,"Arms nearly straight"),E("DB shrug",4,12,15,"Chin tucked"),E("Face pull",3,15,20,"Pull to forehead, hold 2s"),E("Barbell curl",3,8,10,"3s down"),E("Hammer curl",3,10,12,"Neutral grip"),E("DB lateral raise",4,15,20,"Hold 1s at top")],
-"Legs A":[E("Barbell back squat",5,5,8,"At least parallel"),E("Leg press",4,10,12,"Don't lock knees"),E("Romanian deadlift",3,8,10,"Hips back"),E("Leg extension",3,12,15,"Squeeze 2s"),E("Lying leg curl",3,10,12,"Toes toward shins"),E("Standing calf raise",4,15,20,"Full range"),E("Seated calf raise",3,15,20,"Full range"),E("Cable crunch",3,15,20,"Round the spine")],
-"Push B":[E("Incline barbell press",4,6,8,"30°, 1s pause"),E("Flat DB press",3,10,12,"Deep stretch"),E("Pec deck",3,12,15,"Squeeze 2s"),E("Arnold press",3,10,12,"Rotate as you press"),E("Cable lateral raise",4,15,20,"Constant tension"),E("EZ-bar skull crusher",3,10,12,"3s down"),E("Triceps dip",3,8,12,"Torso upright"),E("Hanging leg raise",3,10,15,"No swinging"),E("Face pull",3,15,20,"Hold 2s")],
-"Pull B":[E("Wide-grip lat pulldown",4,10,12,"Shoulder blades down first"),E("Wide-grip pull-up",3,6,10,"Assisted if needed"),E("Single-arm DB row",3,10,12,"Pull to hip"),E("Rear delt fly",3,15,20,"Lead with elbows"),E("Chest-supported row",3,10,12,"Squeeze 2s"),E("Barbell shrug",3,10,12,"Chin tucked"),E("Preacher curl",3,10,12,"3s down")],
-"Legs B":[E("Romanian deadlift",4,8,10,"Heaviest of the week"),E("Front or goblet squat",3,8,10,"Pause at bottom"),E("Bulgarian split squat",3,10,12,"Per side"),E("Leg press, feet high",3,10,12,"Narrow stance"),E("Lying leg curl",3,10,12,"Squeeze 2s"),E("Calf raise",5,20,25,"Full range"),E("Cable crunch",3,15,20,"Round the spine")],
-"Exam full body":[E("Squat or leg press",3,8,10,""),E("Bench or DB press",3,8,10,""),E("Wide-grip lat pulldown",3,8,10,""),E("DB lateral raise",3,15,20,""),E("Face pull",3,15,20,""),E("Curl + pushdown superset",2,12,12,"")],
+"Push A":[E("Seated DB shoulder press",4,8,10,"Lower to ears",7.5,2),E("DB lateral raise",5,12,20,"No swinging",4,1),E("Face pull",3,15,20,"Pull to forehead, hold 2s",12.5),E("Barbell bench press",3,6,8,"3s down, 1s pause on chest",27.5),E("Incline DB press",3,8,10,"30° bench, stretch at bottom",10,2),E("Overhead cable triceps extension",3,10,12,"3s stretch",10),E("Triceps pushdown",3,12,15,"Elbows at sides",15)],
+"Pull A":[E("DB lateral raise",4,12,20,"Hold 1s at top",4,1),E("Rear delt fly",4,15,20,"Lead with elbows",4,1),E("Wide-grip lat pulldown",4,8,10,"Shoulder blades down first",30),E("Wide-grip seated cable row",3,10,12,"Squeeze 2s",25),E("Straight-arm pulldown",2,12,15,"Arms nearly straight",12.5),E("Barbell curl",3,8,10,"3s down",15),E("Hammer curl",3,10,12,"Neutral grip",7.5,2)],
+"Legs A":[E("Barbell back squat",5,5,8,"At least parallel",30),E("Leg press",4,10,12,"Don't lock knees",60,5),E("Romanian deadlift",3,8,10,"Hips back",35),E("Leg extension",3,12,15,"Squeeze 2s",25),E("Lying leg curl",3,10,12,"Toes toward shins",20),E("Standing calf raise",4,15,20,"Full range",30,5),E("Cable crunch",3,15,20,"Round the spine",20),{name:"Incline treadmill walk",cardio:15,cue:"Easy pace, you can still talk"}],
+"Push B":[E("Arnold press",4,10,12,"Rotate as you press",6,2),E("Cable lateral raise",5,15,20,"Constant tension",5),E("Face pull",3,15,20,"Hold 2s",12.5),E("Incline barbell press",3,6,8,"30°, 1s pause",22.5),E("Pec deck",3,12,15,"Squeeze 2s",25),E("EZ-bar skull crusher",3,10,12,"3s down",12.5),E("Triceps dip",3,8,12,"Torso upright",0)],
+"Pull B":[E("DB lateral raise",4,12,20,"Hold 1s at top",4,1),E("Rear delt fly",4,15,20,"Lead with elbows",4,1),E("Wide-grip pull-up",3,6,10,"Assisted if needed",0),E("Single-arm DB row",3,10,12,"Pull to hip",12.5,2),E("Chest-supported row",3,10,12,"Squeeze 2s",20),E("Preacher curl",3,10,12,"3s down",12.5),E("Hammer curl",2,10,12,"Neutral grip",7.5,2),E("Barbell shrug",2,10,12,"Chin tucked",30)],
+"Legs B":[E("Romanian deadlift",4,8,10,"Heaviest of the week",35),E("Front or goblet squat",3,8,10,"Pause at bottom",14,2),E("Bulgarian split squat",3,10,12,"Per side",7.5,2),E("Leg press, feet high",3,10,12,"Narrow stance",60,5),E("Lying leg curl",3,10,12,"Squeeze 2s",20),E("Calf raise",5,20,25,"Full range",30,5),E("Cable crunch",3,15,20,"Round the spine",20)],
+"Exam full body":[E("Squat or leg press",3,8,10,"",30),E("Bench or DB press",3,8,10,"",27.5),E("Wide-grip lat pulldown",3,8,10,"",30),E("DB lateral raise",3,15,20,"",4,1),E("Face pull",3,15,20,"",12.5),E("Curl + pushdown superset",2,12,12,"",12.5)],
 "Rest":[]};
 const WEEK=["Rest","Push A","Pull A","Legs A","Push B","Pull B","Legs B"];
 const POSES=["Front","Side","Back","Legs"];
@@ -151,8 +151,6 @@ function today(){
       h("div",{class:"grid2"},num("weight","Weight (kg)",0.1,30,150),num("sleep","Sleep (hours)",0.5,0,16)),
       prev&&h("p",{class:"mute"},`Last weigh-in: ${prev.weight} kg on ${nice(prev.date)}`),
       seg("workout",`Training (plan: ${sessionFor(k)})`,[["done","Done"],["rest","Rest"],["missed","Missed"]]),
-      seg("energy","Energy, 1 low to 5 high",[1,2,3,4,5].map(n=>[n,String(n)])),
-      seg("posture","Posture routine",[[true,"Done"],[false,"Skipped"]]),
       seg("creatine","Creatine",[[true,"Taken"],[false,"Skipped"]]),
       focus&&seg("focusDone","Today's focus: "+focus,[[true,"Done"],[false,"Not today"]]),
       h("label",null,"Note",h("textarea",{id:"f-note",rows:2,oninput:e=>set("note",e.target.value)},v.note||"")),
@@ -191,24 +189,41 @@ async function reminders(){
 }
 
 /* ---------- Train ---------- */
+/* next target from the last session; a starting estimate before there is one */
+function suggest(e,last){
+  if(e.start==null&&!last)return{reps:e.lo,text:`Pick a weight you can do for ${e.lo} reps with 2 to spare`};
+  let w=last?last.w:e.start,reps=e.lo;
+  if(last){
+    if(last.reps>=e.hi){if(w>0)w+=e.step;else reps=e.hi}
+    else if(last.reps<e.lo-1&&w>0)w=Math.max(0,w-e.step);
+    else reps=Math.max(e.lo,Math.min(e.hi,last.reps+1));
+  }
+  return{w,reps,text:`${w>0?w+" kg":"Bodyweight"} × ${reps} reps`};
+}
 function train(){
   const k=S.date,session=sessionFor(k),logged=S.lifts[k]?.session===session?S.lifts[k].entries:{};
   const list=exercisesFor(session);
   return[h("h1",null,"Train"),
     card(null,h("label",null,`Session for ${nice(k)} (change it if you shifted a day)`,h("select",{id:"f-session",onchange:e=>{S.session=e.target.value;S.liftDraft={};S.msg="";render()}},Object.keys(PROGRAM).map(n=>h("option",{value:n,selected:n===session},n)))),
-      !list.length&&h("p",null,"Rest day. Walk, and do your posture routine."),
-      list.length>0&&h("p",{class:"mute"},"For each lift, enter the weight and the reps of your weakest set."),
+      !list.length&&h("p",null,"Rest day. Take a walk."),
+      list.length>0&&h("p",{class:"mute"},"Enter the weight and the reps of your weakest set. First-time weights are estimates: go lighter if you couldn't do 2 more reps. Dumbbell weights are per hand."),
       list.map((e,i)=>{
-        const last=lastLift(e.name,k),cur={...logged[e.name],...S.liftDraft[e.name]};
-        const inp=(f,label)=>h("label",null,label,h("input",{id:`l-${i}-${f}`,type:"number",inputmode:"decimal",step:f==="w"?0.5:1,min:0,value:cur[f]??"",oninput:ev=>{(S.liftDraft[e.name]??={})[f]=ev.target.value===""?null:Number(ev.target.value)}}));
-        return h("div",{class:"ex"},h("div",{class:"row"},h("h3",null,e.name),e.extra&&h("span",{class:"tag"},e.extra)),
-          h("p",{class:"mute"},`${e.sets} × ${e.lo===e.hi?e.lo:e.lo+"–"+e.hi}${e.cue?" · "+e.cue:""}`),
-          last&&h("p",{class:"mute"},`Last: ${last.w} kg × ${last.reps}. ${last.reps>=e.hi?"Add weight today.":"Beat it by one rep."}`),
-          h("div",{class:"grid2"},inp("w","kg (0 = bodyweight)"),inp("reps","reps")));
+        const cur={...logged[e.name],...S.liftDraft[e.name]};
+        const inp=(f,label,hint)=>h("label",null,label,h("input",{id:`l-${i}-${f}`,type:"number",inputmode:"decimal",step:f==="w"?0.5:1,min:0,placeholder:hint,value:cur[f]??"",oninput:ev=>{(S.liftDraft[e.name]??={})[f]=ev.target.value===""?null:Number(ev.target.value)}}));
+        const head=h("div",{class:"row"},h("h3",null,e.name),e.extra&&h("span",{class:"tag"},e.extra));
+        if(e.cardio)return h("div",{class:"ex"},head,h("p",{class:"sug"},`Suggested: ${e.cardio} minutes`),h("p",{class:"mute"},e.cue),inp("min","minutes",e.cardio));
+        const last=lastLift(e.name,k),t=suggest(e,last);
+        return h("div",{class:"ex"},head,
+          h("p",{class:"sug"},"Suggested: "+t.text),
+          h("p",{class:"mute"},`${e.sets} sets of ${e.lo===e.hi?e.lo:e.lo+"–"+e.hi}${e.cue?" · "+e.cue:""}`),
+          last&&h("p",{class:"mute"},`Last: ${last.w>0?last.w+" kg":"bodyweight"} × ${last.reps}`),
+          h("div",{class:"grid2"},inp("w","kg",t.w),inp("reps","reps",t.reps)));
       }),
       list.length>0&&h("button",{class:"primary",onclick:()=>{
         const entries={...logged};
-        for(const[n,d]of Object.entries(S.liftDraft)){const m={...entries[n],...d};if(m.w!=null&&m.reps!=null)entries[n]=m;else delete entries[n]}
+        for(const[n,d]of Object.entries(S.liftDraft)){const m={...entries[n],...d},ex=list.find(e=>e.name===n);
+          if(ex?.start===0&&m.reps!=null&&m.w==null)m.w=0;
+          if(ex?.cardio?m.min!=null:m.w!=null&&m.reps!=null)entries[n]=m;else delete entries[n]}
         if(!Object.keys(entries).length)return say("Enter both kg and reps for at least one lift.");
         save("lifts/"+k,{date:k,session,entries},"Session saved.");
       }},"Save session"),
@@ -243,7 +258,7 @@ function progress(){
   const from=S.range?daysAgo(S.range):"";
   const all=sorted(S.checkins),rows=all.filter(c=>c.date>=from);
   const series=f=>rows.filter(c=>c[f]!=null).map(c=>({date:c.date,v:c[f]}));
-  const names=[...new Set(Object.values(S.lifts).flatMap(l=>Object.keys(l.entries||{})))].sort();
+  const names=[...new Set(Object.values(S.lifts).flatMap(l=>Object.entries(l.entries||{}).filter(([,v])=>v.w!=null).map(([n])=>n)))].sort();
   if(!names.includes(S.lift))S.lift=names[0]||"";
   const start=new Date();start.setDate(start.getDate()-start.getDay()-49);
   const cells=[];for(let d=new Date(start);d<=new Date();d.setDate(d.getDate()+1)){const k=key(d),w=S.checkins[k]?.workout;cells.push(h("button",{class:"day "+(w||""),title:`${nice(k)}: ${w||"no entry"}`,"aria-label":`${nice(k)}: ${w||"no entry"}`,onclick:()=>{S.date=k;S.draft={};S.session=null;go("Today")}}))}
@@ -255,10 +270,9 @@ function progress(){
     card("Strength",names.length?[h("select",{id:"f-lift","aria-label":"Lift",onchange:e=>{S.lift=e.target.value;render()}},names.map(n=>h("option",{selected:n===S.lift},n))),
       chart(sorted(S.lifts).filter(l=>l.date>=from&&l.entries?.[S.lift]).map(l=>({date:l.date,v:l.entries[S.lift].w})),"kg")]:h("p",{class:"mute"},"Save a session on the Train tab to start this graph.")),
     card("Sleep",chart(series("sleep"),"hours",true)),
-    card("Energy",chart(series("energy"),"of 5",true)),
     card("Training, last 8 weeks",h("div",{class:"days"},["S","M","T","W","T","F","S"].map(d=>h("span",{class:"mute"},d)),cells),h("p",{class:"mute"},"Filled: done. Grey: rest. Dashed: missed. Tap a day to edit it.")),
-    card("History",rows.length?h("div",{class:"scroll"},h("table",null,h("tr",null,["Date","kg","Sleep","Energy","Training"].map(t=>h("th",null,t))),
-      rows.slice().reverse().map(c=>h("tr",{title:c.note||""},[nice(c.date),c.weight,c.sleep,c.energy,c.workout].map(t=>h("td",null,String(t??"–"))))))):h("p",{class:"mute"},"No check-ins in this period."))];
+    card("History",rows.length?h("div",{class:"scroll"},h("table",null,h("tr",null,["Date","kg","Sleep","Training"].map(t=>h("th",null,t))),
+      rows.slice().reverse().map(c=>h("tr",{title:c.note||""},[nice(c.date),c.weight,c.sleep,c.workout].map(t=>h("td",null,String(t??"–"))))))):h("p",{class:"mute"},"No check-ins in this period."))];
 }
 
 /* ---------- Review ---------- */
@@ -279,9 +293,9 @@ const str=(v,n=400)=>String(v??"").slice(0,n);
 const int=(v,lo,hi,d)=>Number.isFinite(+v)?Math.min(hi,Math.max(lo,Math.round(+v))):d;
 const notes=a=>(Array.isArray(a)?a:[]).slice(0,8).map(x=>({area:str(x?.area,60),note:str(x?.note)}));
 function buildPrompt(prev,compared){
-  const recent=sorted(S.checkins).slice(-28).map(({date,weight,sleep,energy,workout})=>({date,weight,sleep,energy,workout}));
+  const recent=sorted(S.checkins).slice(-28).map(({date,weight,sleep,workout})=>({date,weight,sleep,workout}));
   const lifts=sorted(S.lifts).slice(-12).map(({date,entries})=>({date,entries}));
-  return `You are a careful strength coach reviewing my own progress photos. My goal is to build muscle and improve posture. If the person in the photos may be under 18, do not assess their body; say so and stop. Never suggest crash dieting.
+  return `You are a careful strength coach reviewing my own progress photos. My goal is to build muscle, with shoulders as the current priority and arms second. If the person in the photos may be under 18, do not assess their body; say so and stop. Never suggest crash dieting.
 Images are labelled NOW${compared?" and BEFORE (from "+prev.date+")":""}. ${compared?"Compare them.":"There is no earlier photo, so describe the starting point and leave improving empty."}
 Judge only what is visible. If lighting, distance or pose make a comparison unreliable, say so in photo_tips and do not claim a change. No body-fat percentages, scores or medical diagnoses. Be direct and kind.
 Previous review: ${JSON.stringify(prev?{date:prev.date,summary:prev.summary,needsWork:prev.needs}:null)}
